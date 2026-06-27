@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vanilla JS Task Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Task Manager</h1>
+      <button id="theme-toggle">Toggle Dark/Light Mode</button>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Add New Task</h2>
+        <form id="task-form">
+          <input
+            type="text"
+            id="task-title"
+            placeholder="Task Title"
+            required
+          />
+          <select id="task-category">
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="study">Study</option>
+          </select>
+          <button type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section class="card attr-prop-demo">
+        <h2>Attributes vs Properties</h2>
+        <p>Type something and check the console/alert!</p>
+        <input type="text" id="demo-input" value="Initial Value" />
+        <button id="demo-btn">Check Difference</button>
+        <p id="demo-output"></p>
+      </section>
+
+      <section class="card">
+        <h2>Tasks (<span id="task-counter">0</span>)</h2>
+        <div id="task-list"></div>
+      </section>
+
+      <section class="card propagation-demo">
+        <h2>Event Propagation (Check Console)</h2>
+        <div id="grandparent" class="box gp-box">
+          Grandparent
+          <div id="parent" class="box p-box">
+            Parent
+            <button id="child" class="box c-box">Child Button</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card pipeline-section">
+        <h2>Browser Rendering Pipeline</h2>
+        <div class="pipeline-flow">
+          <div class="flow-col">
+            <div class="flow-box">HTML</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Parsing</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">Tokenization</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">DOM Tree</div>
+          </div>
+          <div class="flow-col">
+            <div class="flow-box">CSS</div>
+            <div class="arrow">↓</div>
+            <div class="flow-box">CSSOM Tree</div>
+          </div>
+        </div>
+        <div class="arrow centered">↘ ↙</div>
+        <div class="flow-box render-tree">DOM Tree + CSSOM Tree</div>
+        <div class="arrow centered">↓</div>
+        <div class="flow-box render-tree">Render Tree</div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

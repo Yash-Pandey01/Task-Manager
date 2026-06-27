@@ -1,0 +1,135 @@
+/* CSS Variables for Light/Dark Mode */
+:root {
+  --bg-color: #f4f4f9;
+  --text-color: #333;
+  --card-bg: #fff;
+  --border-color: #ddd;
+  --primary-color: #007bff;
+  --btn-text: #fff;
+}
+
+/* 4️⃣ Theme Toggle Setup using custom data attribute */
+html[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --border-color: #333;
+  --primary-color: #bb86fc;
+  --btn-text: #000;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: var(--btn-text);
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+input,
+select {
+  padding: 8px;
+  margin-right: 10px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* Task Item Styles */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+.task-item[data-status="completed"] .task-title {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* Event Propagation Boxes */
+.box {
+  padding: 20px;
+  border: 2px solid var(--text-color);
+  margin: 10px;
+  text-align: center;
+}
+.gp-box {
+  background-color: rgba(255, 0, 0, 0.1);
+}
+.p-box {
+  background-color: rgba(0, 255, 0, 0.1);
+}
+.c-box {
+  background-color: rgba(0, 0, 255, 0.1);
+  display: inline-block;
+}
+
+/* Rendering Pipeline Diagram */
+.pipeline-flow {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+.flow-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.flow-box {
+  background: var(--primary-color);
+  color: var(--btn-text);
+  padding: 10px 20px;
+  border-radius: 4px;
+  margin: 5px;
+  font-weight: bold;
+  width: 200px;
+  text-align: center;
+}
+.arrow {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 5px;
+}
+.centered {
+  text-align: center;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+}
+.render-tree {
+  margin: 0 auto;
+  display: block;
+}
